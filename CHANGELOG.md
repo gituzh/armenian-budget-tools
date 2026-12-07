@@ -43,6 +43,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Label `process` progress bars for 2025-format sources with the actual year; 2026 runs showed "Processing 2025".
 - The 2025+ parser dropped subprogram rows whose description cell is empty. In the 2025 Q12, Q123 and Q1234 spending reports this lost subprogram 1039-11002 of the Shirak governor's office (revised annual plan 60, 100 and 180 thousand AMD), so program 1039's subprograms no longer summed to its total. The row is now read with an empty `subprogram_desc`; re-processing adds one row to each of those three CSVs and changes no other output. The parser now also fails on any row after the grand total that carries a code or an amount but matches no row type, instead of skipping it.
 
+### Security
+
+- Require `soupsieve` 4.x on Python 3.11.5 and later, fixing CSS selector denial-of-service advisories (GHSA-mmhr-3c5m-f64f, GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w, GHSA-4j63-6c4x-wfg4 and earlier). Patched releases need Python 3.11.5+, so older Python stays on `soupsieve` 2.10, which is still affected by the first three.
+- Raise minimum versions of direct dependencies, development dependencies and the `setuptools` build requirement to releases with no known advisories (for example `requests>=2.33.0`, `tqdm>=4.66.3`, `pytest>=9.0.3`, `setuptools>=84.1.0`).
+
 ## [0.7.0] - 2026-11-19
 
 ### Added

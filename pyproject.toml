@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,17 +9,22 @@ description = "Armenian Budget Tools: parse and validate Armenian state budget d
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "pandas",
-  "openpyxl",
-  "numpy",
-  "tqdm",
-  "xlrd",
-  "colorlog",
-  "PyYAML",
-  "httpx",
-  "rapidfuzz",
-  "requests",
-  "beautifulsoup4"
+  "pandas>=1.0.4",
+  "openpyxl>=2.4.2",
+  "numpy>=1.22.0",
+  "tqdm>=4.66.3",
+  "xlrd>=0.5.2",
+  "colorlog>=0.1",
+  "PyYAML>=5.4",
+  "httpx>=0.23.0",
+  "rapidfuzz>=0.0.6",
+  "requests>=2.33.0",
+  "beautifulsoup4>=4.0.1",
+  # Patched soupsieve (>=4) needs Python >=3.11.5. On older Python, 2.10 is the
+  # newest release and is still affected by GHSA-mmhr-3c5m-f64f,
+  # GHSA-6655-6qjp-jx7x and GHSA-7g44-g9rc-x53w.
+  "soupsieve>=4,<5 ; python_full_version >= '3.11.5'",
+  "soupsieve>=2.10 ; python_full_version < '3.11.5'",
 ]
 
 [project.scripts]
@@ -30,10 +35,10 @@ package-dir = {"" = "src"}
 
 [project.optional-dependencies]
 dev = [
-  "pytest",
-  "pytest-cov",
-  "jupyter",
-  "ruff"
+  "pytest>=9.0.3",
+  "pytest-cov>=0.6",
+  "jupyter>=1.0.0",
+  "ruff>=0.0.13"
 ]
 
 [tool.setuptools.packages.find]
